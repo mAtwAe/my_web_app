@@ -1,0 +1,23 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Amplify's build image has no Flutter, so install it.
+        # Pinned to the same version used locally (flutter --version) so builds match.
+        - git clone https://github.com/flutter/flutter.git -b 3.50.2 --depth 1 $HOME/flutter
+        - export PATH="$PATH:$HOME/flutter/bin"
+        - flutter --disable-analytics
+        - flutter --version
+        - flutter pub get
+    build:
+      commands:
+        - export PATH="$PATH:$HOME/flutter/bin"
+        - flutter build web --release
+  artifacts:
+    baseDirectory: build/web
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - $HOME/.pub-cache/**/*
